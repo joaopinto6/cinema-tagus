@@ -1,7 +1,8 @@
 [build]
-	command = "# no build command"
-	functions = "netlify/functions"
-	publish = "public"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "24"
 
 [functions]
-        node_bundler = "esbuild"
+  node_bundler = "esbuild"

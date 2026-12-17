@@ -15,6 +15,7 @@ body {
 
 #movie-input {
     width: 300px;
+    max-width: calc(100vw - 48px);
     padding: 10px;
     font-size: 16px;
     border: 2px solid #ccc; /* Optional: Adjusts the border appearance */
@@ -44,7 +45,18 @@ body {
     overflow-y: auto; /* Add scrollbar for overflow */
 }
 
+/* Films are buttons, so the keyboard works too */
+.movie-option, .movie-card {
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
 .movie-option {
+    width: 100%;
+    flex: none;
+    text-align: left;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -76,9 +88,14 @@ body {
 }
 
 .movie-card {
+    box-sizing: content-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     flex: 0 0 auto;
     text-align: center;
     margin-bottom: 20px; /* Add margin between rows */
+    color: #fff;
     border: 2px solid #ffffff; /* Add border to separate options */
     padding: 2px;
     width: 150px;
@@ -99,43 +116,42 @@ body {
     height: auto; /* Set a fixed height */
 }
 
+#message {
+    text-align: center;
+    min-height: 1.5em;
+    margin: 12px 10px 0;
+}
+
 .modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1000; /* Sit on top */
-    left: 0;
-    top: 0;
-    width: 100vw; /* Full width */
-    height: 100vh; /* Full height */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-    backdrop-filter: blur(8px);
-  }
-  
-  .modal-content {
-    position: absolute;
     background-color: #262626;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 20px;
+    color: #fff;
     border: 1px solid #888;
-    width: 80%; /* Could be more or less, depending on screen size */
     border-radius: 10px;
+    padding: 0;
+    width: min(80vw, 640px);
     text-align: center;
     font-size: 1.2em;
 }
-  
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    padding: 20px;
+}
+
 .close {
     color: #aaa;
+    background: none;
+    border: 0;
     font-size: 2em;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .close:hover,
 .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
+    color: #fff;
 }
-  
